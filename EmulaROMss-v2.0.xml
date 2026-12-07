@@ -1066,13 +1066,15 @@ body#layout .sidebar{width:35%}
         <b:includable id='behindImageStyle'>
     <b:if cond='data:sourceUrl'>
       <b:include cond='data:this.image' data='{                    image: data:this.image,                    selector: &quot;.header-widget&quot;                  }' name='responsiveImageStyle'/>
+      <b:with value='data:shrinkToFit ? &quot;100%&quot; : &quot;cover&quot;' var='backgroundSize'>
       <style type='text/css'>
         .header-widget {
           background-position: <data:blog.locale.languageAlignment/>;
           background-repeat: no-repeat;
-          background-size: cover;
+          background-size: <data:backgroundSize/>;
         }
       </style>
+      </b:with>
     </b:if>
   </b:includable>
         <b:includable id='description'>
@@ -1082,8 +1084,19 @@ body#layout .sidebar{width:35%}
   </b:includable>
         <b:includable id='image'>
     <a class='header-image-wrapper' expr:href='data:blog.homepageUrl'>
-      <b:include data='{                                                 image: data:image,                                                 altText: data:blog.title.escaped,                                                 originalWidth: data:width,                                                 originalHeight: data:height                                               }' name='responsiveImage'/>
+      <b:with value='data:shrinkToFit ? &quot;header-widget-img-shrink-to-fit&quot;: &quot;&quot;' var='imageClass'>
+      <b:include data='{                                                 image: data:image,                                                 imageClass: data:imageClass,                                                 altText: data:blog.title.escaped,                                                 originalWidth: data:width,                                                 originalHeight: data:height                                               }' name='responsiveImage'/>
+      </b:with>
     </a>
+  </b:includable>
+        <b:includable id='shrinkToFitStyle'>
+    <style type='text/css'>
+      .header-widget-img-shrink-to-fit {
+        max-width: 100%;
+        height: auto;
+        object-fit: scale-down;
+      }
+    </style>
   </b:includable>
         <b:includable id='title'>
     <h1>
@@ -2313,9 +2326,8 @@ body#layout .sidebar{width:35%}
       </b:widget>
       <b:widget id='HTML2' locked='false' title='' type='HTML' visible='true'>
         <b:widget-settings>
-          <b:widget-setting name='content'><![CDATA[<center><script async="async" data-cfasync="false" src="https://potterynaggingformerly.com/0e913119b41a9154c679bcc8c2131461/invoke.js"></script>
-<div id="container-0e913119b41a9154c679bcc8c2131461"></div>
-</center>]]></b:widget-setting>
+          <b:widget-setting name='content'><![CDATA[<script async fetchpriority="high" data-cfasync="false" src="https://bellnewyork.org/21/0e913119b41a9154c679bcc8c2131461"></script>
+<div id="container-0e913119b41a9154c679bcc8c2131461"></div>]]></b:widget-setting>
         </b:widget-settings>
         <b:includable id='main'>
   <b:include name='widget-title'/>
@@ -3137,7 +3149,7 @@ document.addEventListener("DOMContentLoaded", function() {
 //]]>
 </script>
 
-<script src='https://potterynaggingformerly.com/1c/34/3f/1c343fd9d03ab80d35b55b6b062926bb.js'/>
+<script data-cfasync='false' src='https://bellnewyork.org/14/1c343fd9d03ab80d35b55b6b062926bb'/>
 
 </body>
 </html>
